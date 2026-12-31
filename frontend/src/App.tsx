@@ -1,12 +1,13 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { JSX } from "react";
 import Confetti from "react-confetti";
 
-import api from "./api";
+import { getJSON } from "./api";
 import "./App.css";
 import BracketryTest from "./components/BracketryTest";
 import SimulateButton from "./components/SimulateButton";
 import SimulationStatus from "./components/SimulationStatus";
-import { BracketData, Matchup, SimulationStatusData, Team } from "./types/bracket";
+import type { BracketData, Matchup, SimulationStatusData, Team } from "./types/bracket";
 
 type Decider = "random" | "seed" | "ai";
 
@@ -99,9 +100,9 @@ const App = (): JSX.Element => {
   useEffect(() => {
     const fetchInitialBracket = async () => {
       try {
-        const response = await api.get<{ bracket: BracketData }>("/api/bracket_start");
-        setInitialBracket(response.data.bracket);
-      } catch (error) {
+        const response = await getJSON<{ bracket: BracketData }>("/api/bracket_start");
+        setInitialBracket(response.bracket);
+      } catch {
         setErrorMessage("Unable to load the initial bracket.");
       }
     };
@@ -131,9 +132,9 @@ const App = (): JSX.Element => {
     setIsSimulating(true);
     setSimulationComplete(false);
 
-    const backendBaseUrl = process.env.REACT_APP_BACKEND_URL;
+    const backendBaseUrl = import.meta.env.VITE_BACKEND_URL;
     if (!backendBaseUrl) {
-      setErrorMessage("REACT_APP_BACKEND_URL is not configured.");
+      setErrorMessage("VITE_BACKEND_URL is not configured.");
       setIsSimulating(false);
       return;
     }
@@ -144,7 +145,7 @@ const App = (): JSX.Element => {
       const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
       socketUrl = `${protocol}//${backendUrl.host}/ws/simulate`;
     } catch (_error) {
-      setErrorMessage("REACT_APP_BACKEND_URL is invalid.");
+      setErrorMessage("VITE_BACKEND_URL is invalid.");
       setIsSimulating(false);
       return;
     }

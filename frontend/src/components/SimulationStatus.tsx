@@ -1,7 +1,5 @@
-import React from "react";
-
 import MatchupCard from "./MatchupCard";
-import { SimulationStatusData } from "../types/bracket";
+import type { SimulationStatusData } from "../types/bracket";
 
 const ROUND_NAMES: Record<string, string> = {
   round_of_64: "Round of 64",

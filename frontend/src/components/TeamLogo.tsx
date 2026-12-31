@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from "react";
+import { useState, useMemo } from "react";
+import type { FC } from "react";
 import { TEAM_MAPPINGS } from "../team_mappings";
 import { ABBREVIATED_TO_OFFICIAL } from "../team_name_mappings";
 
@@ -12,7 +13,7 @@ interface TeamLogoProps {
 // Cache for team info lookups
 const teamInfoCache = new Map<string, typeof TEAM_MAPPINGS[keyof typeof TEAM_MAPPINGS]>();
 
-export const TeamLogo: React.FC<TeamLogoProps> = ({ 
+export const TeamLogo: FC<TeamLogoProps> = ({
     teamName, 
     size = 50,  // Default size
     className = "",

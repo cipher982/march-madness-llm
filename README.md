@@ -64,7 +64,7 @@ infisical run --env dev -- uv run uvicorn mm_ai.main:app --reload --port 8000
 
 # Frontend
 cd frontend
-infisical run --env dev -- bun run start
+VITE_BACKEND_URL=http://localhost:8000 infisical run --env dev -- bun run start
 
 # Tests
 cd backend

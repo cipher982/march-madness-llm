@@ -33,7 +33,7 @@ cd frontend && bun install # frontend
 docker compose up          # both
 ```
 
-Env vars (Infisical project `march-madness-llm`): `OPENAI_API_KEY`, `LANGSMITH_API_KEY` (+ `LANGSMITH_TRACING=true`), `BACKEND_URL=http://localhost:8000`, `FRONTEND_PORT=3001`.
+Env vars (Infisical project `march-madness-llm`): `OPENAI_API_KEY`, `LANGSMITH_API_KEY` (+ `LANGSMITH_TRACING=true`), `BACKEND_URL=http://localhost:8000`, `FRONTEND_PORT=3001`. The frontend build reads `VITE_BACKEND_URL`; docker-compose maps `BACKEND_URL` to it.
 
 ## Conventions
 

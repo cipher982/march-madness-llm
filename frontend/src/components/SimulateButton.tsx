@@ -1,5 +1,3 @@
-import React from "react";
-
 type Decider = "random" | "seed" | "ai";
 
 interface SimulateButtonProps {

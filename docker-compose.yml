@@ -20,7 +20,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        - REACT_APP_BACKEND_URL=${BACKEND_URL}
+        - VITE_BACKEND_URL=${BACKEND_URL}
     container_name: frontend
     ports:
       - "${FRONTEND_PORT}:3000"

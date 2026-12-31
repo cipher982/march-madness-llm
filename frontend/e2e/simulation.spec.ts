@@ -9,6 +9,7 @@
  */
 
 import { test, expect } from "@playwright/test";
+import type { Page } from "@playwright/test";
 import { makeInitialBracket, makeCompletedBracket } from "./fixtures/bracket";
 
 const BACKEND_WS_URL = "ws://localhost:8000/ws/simulate";
@@ -16,7 +17,7 @@ const BRACKET_API_URL = "**/api/bracket_start";
 
 // ─── helpers ─────────────────────────────────────────────────────────────────
 
-function mockBracketApi(page: Parameters<typeof test>[1] extends (...args: infer P) => unknown ? P[0] : never) {
+function mockBracketApi(page: Page) {
   return page.route(BRACKET_API_URL, (route) =>
     route.fulfill({
       status: 200,

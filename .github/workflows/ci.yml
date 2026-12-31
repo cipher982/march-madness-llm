@@ -109,4 +109,4 @@ jobs:
         run: docker build -t march-madness-backend ./backend
 
       - name: Build frontend image
-        run: docker build -t march-madness-frontend --build-arg REACT_APP_BACKEND_URL=http://localhost:8000 ./frontend
+        run: docker build -t march-madness-frontend --build-arg VITE_BACKEND_URL=http://localhost:8000 ./frontend

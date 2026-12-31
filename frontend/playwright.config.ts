@@ -9,6 +9,7 @@ export default defineConfig({
     toHaveScreenshot: { maxDiffPixelRatio: 0.02 },
   },
   fullyParallel: false,
+  workers: 4,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "github" : "list",
   use: {
@@ -27,5 +28,8 @@ export default defineConfig({
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    env: {
+      VITE_BACKEND_URL: process.env.VITE_BACKEND_URL ?? "http://localhost:8000",
+    },
   },
 });

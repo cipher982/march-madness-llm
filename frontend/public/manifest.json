@@ -1,6 +1,6 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "March Madness Simulator",
+  "name": "NCAA March Madness bracket simulator",
   "icons": [
     {
       "src": "favicon.ico",

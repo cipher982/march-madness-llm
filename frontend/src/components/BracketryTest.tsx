@@ -1,8 +1,9 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
+import type { CSSProperties, RefObject } from "react";
 import { createBracket } from "bracketry";
 
 import { TEAM_MAPPINGS } from "../team_mappings";
-import { BracketData, Matchup, Region, Round, Team } from "../types/bracket";
+import type { BracketData, Matchup, Region, Round, Team } from "../types/bracket";
 
 interface BracketryTestProps {
   bracket: BracketData;
@@ -94,7 +95,7 @@ const transformMatchesToBracketry = (rounds: Round[] = []): BracketryData => {
   };
 };
 
-const BracketryTest: React.FC<BracketryTestProps> = ({ bracket }) => {
+const BracketryTest = ({ bracket }: BracketryTestProps) => {
   const eastBracketRef = useRef<HTMLDivElement | null>(null);
   const westBracketRef = useRef<HTMLDivElement | null>(null);
   const southBracketRef = useRef<HTMLDivElement | null>(null);
@@ -123,8 +124,8 @@ const BracketryTest: React.FC<BracketryTestProps> = ({ bracket }) => {
 
     const createRegionBracket = (
       region: Region | undefined,
-      bracketRef: React.RefObject<HTMLDivElement>,
-      bracketInstanceRef: React.MutableRefObject<BracketryInstance | null>,
+      bracketRef: RefObject<HTMLDivElement | null>,
+      bracketInstanceRef: RefObject<BracketryInstance | null>,
       isRightSide = false,
     ) => {
       if (bracketRef.current && region) {
@@ -179,7 +180,7 @@ const BracketryTest: React.FC<BracketryTestProps> = ({ bracket }) => {
     return <div>Region data not available</div>;
   }
 
-  const bracketPanelStyle: React.CSSProperties = {
+  const bracketPanelStyle: CSSProperties = {
     minHeight: "420px",
     height: "min(45vw, 700px)",
     width: "100%",

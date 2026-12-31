@@ -1,7 +1,5 @@
-import React from "react";
-
 import { TeamLogo } from "./TeamLogo";
-import { Matchup, Team } from "../types/bracket";
+import type { Matchup, Team } from "../types/bracket";
 
 interface MatchupCardProps {
   matchup: Matchup;
