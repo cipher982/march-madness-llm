@@ -88,7 +88,6 @@
 - **Machine identity (Universal Auth)** instead of service tokens (don't expire)
 - **entrypoint.sh** pattern for Docker — gets fresh token on each startup
 - **Infisical Cloud → self-hosted migration**: all secrets migrated, cloud project still exists but unused
-- **Keep CRA** — don't migrate to Vite/Next.js with 12 days to tournament
 - **Playwright over Cypress** — first-class `routeWebSocket()` support
 - **No features for 2026** — polish and reliability only
 - **Skip 2026 bracket update** — stick with 2024 data until after Selection Sunday (March 15)

@@ -78,7 +78,7 @@ The 63-call approach is fine for current scale. At viral scale (10K+ brackets/da
 - **CI gates** prevent merging broken code
 
 ### Frontend Migration Path
-Current state: mixed JS/TSX mess from CRA era.
+Current state: strict TypeScript on Vite since 2026-12-31.
 Plan: Convert all .js components to .tsx incrementally. Don't rewrite to Vite/Next.js - not worth the risk this close to tournament.
 
 ## Cost Model

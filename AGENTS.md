@@ -9,7 +9,7 @@ NCAA March Madness bracket simulator using AI, seed-based logic, or random selec
 | Layer | Stack |
 |-------|-------|
 | **Backend** | FastAPI / Python 3.12, async + WebSocket (`uv`) |
-| **Frontend** | React 18 / TS (partial), CRA + `bracketry`, `bun` |
+| **Frontend** | React 19 / strict TS, Vite + `bracketry`, `bun` |
 | **LLM** | OpenAI `gpt-4o-mini` via OpenAI SDK + LangSmith tracing |
 | **Containers** | Docker Compose (backend :8000, frontend :3000) |
 | **Deploy** | manual-app `marchmadness` on clifford (migrated off Coolify) |
